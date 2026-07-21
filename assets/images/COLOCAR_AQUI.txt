@@ -1,0 +1,6 @@
+Coloca aquí estos archivos:
+
+- logo.png              -> El logo de Las Guacamayas
+- section-frappe.png    -> Imagen de fondo de la sección Frappé
+- section-bebidas.png   -> Imagen de fondo de la sección Bebidas
+- section-cerveza.png   -> Imagen de fondo de la sección Bebidas con Cerveza

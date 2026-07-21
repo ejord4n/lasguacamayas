@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Las Guacamayas - Menú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:   #ECAF42;
+    --red:    #D7442F;
+    --navy:   #293F74;
+    --orange: #F26522;
+    --dark:   #0F1E3C;
+    --white:  #FFFFFF;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Nunito',sans-serif; background:var(--dark); color:var(--white); overflow-x:hidden; }
+
+  /* ── HERO ─────────────────────────────────────── */
+  .hero {
+    min-height:100vh;
+    background:var(--dark);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:2rem 1rem 6rem; position:relative; overflow:hidden;
+  }
+  .hero-video {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    z-index:0;
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(160deg,rgba(15,30,60,.75) 0%,rgba(26,45,90,.6) 50%,rgba(15,30,60,.85) 100%);
+    pointer-events:none;
+    z-index:1;
+  }
+  .hero > *:not(.hero-video) { position:relative; z-index:2; }
+  .hero-logo {
+    width:min(260px,68vw); margin-bottom:1rem;
+    filter:drop-shadow(0 4px 24px rgba(236,175,66,.35));
+    animation:floatLogo 4s ease-in-out infinite;
+  }
+  @keyframes floatLogo { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .hero-title {
+    font-family:'Pacifico',cursive;
+    font-size:clamp(2.2rem,8vw,4.2rem);
+    background:linear-gradient(135deg,var(--gold),var(--orange),var(--red));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    line-height:1.1; margin-bottom:.5rem;
+  }
+  .hero-tagline { font-size:clamp(.95rem,3vw,1.2rem); color:rgba(255,255,255,.75); margin-bottom:1.8rem; font-weight:600; letter-spacing:.04em; }
+  .hero-ctas { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; margin-bottom:2rem; }
+  .btn-primary {
+    background:linear-gradient(135deg,var(--gold),var(--orange)); color:var(--dark);
+    font-family:'Nunito',sans-serif; font-weight:800; font-size:1rem;
+    padding:.85rem 1.8rem; border-radius:50px; text-decoration:none;
+    box-shadow:0 4px 20px rgba(236,175,66,.4); transition:transform .2s,box-shadow .2s;
+    display:flex; align-items:center; gap:.5rem;
+  }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(236,175,66,.55); }
+  .btn-secondary {
+    background:transparent; color:var(--white);
+    font-family:'Nunito',sans-serif; font-weight:700; font-size:1rem;
+    padding:.85rem 1.8rem; border-radius:50px; text-decoration:none;
+    border:2px solid rgba(255,255,255,.3); transition:background .2s,border-color .2s;
+    display:flex; align-items:center; gap:.5rem;
+  }
+  .btn-secondary:hover { background:rgba(255,255,255,.08); border-color:var(--gold); }
+  .hero-info { display:flex; gap:1.2rem; flex-wrap:wrap; justify-content:center; }
+  .hero-badge {
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12);
+    border-radius:12px; padding:.5rem 1rem; font-size:.82rem; color:rgba(255,255,255,.8);
+    display:flex; align-items:center; gap:.4rem;
+  }
+  .scroll-arrow {
+    position:absolute; bottom:1.5rem; left:50%; transform:translateX(-50%);
+    animation:bounce 2s infinite; color:var(--gold); font-size:1.4rem;
+  }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+  /* ── STICKY NAV ────────────────────────────────── */
+  .sticky-nav {
+    position:sticky; top:0; z-index:100;
+    background:rgba(15,30,60,.97); backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(236,175,66,.2);
+  }
+  .nav-scroll {
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:0;
+    padding:.3rem .4rem;
+  }
+  @media (min-width:480px) {
+    .nav-scroll { grid-template-columns:repeat(7, 1fr); }
+  }
+  @media (min-width:640px) {
+    .nav-scroll { display:flex; overflow-x:visible; padding:0 1rem; justify-content:center; }
+  }
+  .nav-tab {
+    white-space:nowrap; padding:.55rem .3rem;
+    font-weight:700; font-size:.68rem; color:rgba(255,255,255,.6);
+    cursor:pointer; border:none; background:none;
+    border-bottom:3px solid transparent; transition:all .2s;
+    font-family:'Nunito',sans-serif; text-decoration:none;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.15rem;
+    text-align:center;
+    border-radius:8px;
+  }
+  .nav-tab .nav-icon { font-size:1.05rem; line-height:1; }
+  @media (min-width:640px) {
+    .nav-tab {
+      padding:.9rem 1.1rem; font-size:.85rem;
+      flex-direction:row; gap:.35rem; border-radius:0;
+    }
+  }
+  .nav-tab:hover,.nav-tab.active { color:var(--gold); border-bottom-color:var(--gold); background:rgba(236,175,66,.06); }
+
+  /* ── SEARCH ────────────────────────────────────── */
+  .search-wrap {
+    max-width:900px; margin:0 auto; padding:1.5rem 1rem .5rem; position:relative;
+  }
+  .search-icon {
+    position:absolute; left:2rem; top:50%; transform:translateY(-30%);
+    color:rgba(255,255,255,.35); pointer-events:none;
+  }
+  .search-input {
+    width:100%; background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12); border-radius:50px;
+    padding:.8rem 1.2rem .8rem 3rem; color:white;
+    font-family:'Nunito',sans-serif; font-size:.95rem; outline:none;
+    transition:border-color .2s;
+  }
+  .search-input:focus { border-color:var(--gold); }
+  .search-input::placeholder { color:rgba(255,255,255,.35); }
+  .no-results { text-align:center; padding:2.5rem 1rem; color:rgba(255,255,255,.4); font-size:1rem; font-weight:600; display:none; }
+
+  /* ══════════════════════════════════════════════════
+     SECTION WRAPPER — image as FIXED background (fully visible),
+     colored overlay on top (semi-transparent) so the image
+     shows through while text stays legible.
+  ══════════════════════════════════════════════════ */
+  .section-wrapper {
+    position:relative;
+    isolation:isolate; /* new stacking context so ::before/overlay stay contained */
+    overflow:hidden;   /* CRITICAL: prevents the sticky bg image from visually
+                          escaping into the next section when this section's
+                          content is shorter than 100vh (e.g. Cerveza with
+                          only 6 products) */
+    min-height:100vh;  /* guarantees enough room for the sticky trick to
+                          resolve cleanly within this wrapper's boundaries */
+  }
+
+  /* The decorative image itself: fixed, behind everything, fully visible */
+  .section-bg-img {
+    position:sticky;
+    top:0;
+    display:block;
+    width:100%;
+    height:100vh;
+    margin-bottom:calc(-100vh - 1px);
+    z-index:0;
+    overflow:hidden;
+  }
+  .section-bg-img img {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center;
+  }
+
+  /* Color overlay sits above the image, below the content */
+  .section-bg-img::after {
+    content:'';
+    position:absolute;
+    inset:0;
+  }
+  .bg-frappe  .section-bg-img::after { background:rgba(26,10,46,.55); }
+  .bg-bebidas .section-bg-img::after { background:rgba(13,43,26,.55); }
+  .bg-cerveza .section-bg-img::after { background:rgba(26,12,6,.55); }
+
+  /* Fallback solid tint behind the image (in case of transparent PNG edges) */
+  .section-wrapper.bg-frappe  { background:#1a0a2e; }
+  .section-wrapper.bg-bebidas { background:#0d2b1a; }
+  .section-wrapper.bg-cerveza { background:#1a0c06; }
+
+  /* Mobile: image doesn't need to be full 100vh (wastes space) — shrink it */
+  @media (max-width:639px) {
+    .section-bg-img { height:60vh; margin-bottom:calc(-60vh - 1px); }
+  }
+
+  /* Content sits above the sticky image via normal document flow z-index */
+  .section {
+    position:relative; z-index:1;
+    padding:2rem 1rem 2.5rem;
+    max-width:900px; margin:0 auto;
+  }
+
+  /* remove now-unused deco classes' old layout impact */
+  .section-deco-col, .section-deco-mobile { display:none; }
+
+  /* ── SECTION HEADERS ───────────────────────────── */
+  .section-title {
+    font-family:'Pacifico',cursive;
+    font-size:clamp(1.8rem,5vw,2.4rem);
+    margin-bottom:.35rem;
+    display:flex; align-items:center; gap:.6rem;
+  }
+  .section-title.frappe  { color:#e879f9; }
+  .section-title.bebidas { color:var(--gold); }
+  .section-title.cerveza { color:#fb923c; }
+  .section-subtitle {
+    font-size:.85rem; color:rgba(255,255,255,.5); margin-bottom:1.4rem;
+    font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  }
+  .divider {
+    height:2px; border-radius:2px; margin-bottom:1.8rem;
+  }
+  .divider.frappe  { background:linear-gradient(90deg,#e879f9,transparent); }
+  .divider.bebidas { background:linear-gradient(90deg,var(--gold),transparent); }
+  .divider.cerveza { background:linear-gradient(90deg,#fb923c,transparent); }
+
+  /* ── SUBCATEGORY ───────────────────────────────── */
+  .subcategory {
+    font-family:'Pacifico',cursive; font-size:1.1rem; color:var(--gold);
+    margin:2rem 0 .9rem; padding-left:.6rem;
+    border-left:3px solid var(--gold);
+    display:flex; align-items:center; gap:.5rem;
+  }
+
+  /* ── PRODUCT CARDS ─────────────────────────────── */
+  .products-grid { display:grid; gap:.7rem; }
+  @media (min-width:640px) { .products-grid { grid-template-columns:1fr 1fr; } }
+
+  .product-card {
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px; padding:1rem 1.15rem;
+    display:flex; align-items:flex-start; justify-content:space-between; gap:.9rem;
+    transition:background .2s,border-color .2s,transform .15s;
+  }
+  .product-card:hover {
+    background:rgba(236,175,66,.09);
+    border-color:rgba(236,175,66,.28);
+    transform:translateX(3px);
+  }
+  .product-info { flex:1; min-width:0; }
+  .product-name  { font-weight:800; font-size:.97rem; color:var(--white); margin-bottom:.2rem; line-height:1.3; }
+  .product-ingredients { font-size:.78rem; color:rgba(255,255,255,.52); line-height:1.4; font-weight:600; }
+  .product-price {
+    font-weight:800; font-size:1.1rem; color:var(--gold); white-space:nowrap; flex-shrink:0;
+    background:rgba(236,175,66,.12); border-radius:8px; padding:.22rem .6rem;
+    border:1px solid rgba(236,175,66,.22); align-self:center;
+  }
+  .badge-popular {
+    display:inline-block; background:var(--red); color:white;
+    font-size:.62rem; font-weight:800; padding:.08rem .38rem; border-radius:4px;
+    text-transform:uppercase; margin-left:.35rem; vertical-align:middle;
+  }
+  .badge-especial {
+    display:inline-block; background:var(--gold); color:var(--dark);
+    font-size:.62rem; font-weight:800; padding:.08rem .38rem; border-radius:4px;
+    text-transform:uppercase; margin-left:.35rem; vertical-align:middle;
+  }
+  .badge-firma {
+    display:inline-block; background:var(--orange); color:white;
+    font-size:.62rem; font-weight:800; padding:.08rem .38rem; border-radius:4px;
+    text-transform:uppercase; margin-left:.35rem; vertical-align:middle;
+  }
+
+  /* ── CONTACT / MAP ─────────────────────────────── */
+  .info-section {
+    padding:3.5rem 1rem; max-width:900px; margin:0 auto;
+    position:relative; z-index:2; background:var(--dark);
+  }
+  .info-grid { display:grid; grid-template-columns:1fr; gap:1.4rem; }
+  @media (min-width:640px) { .info-grid { grid-template-columns:1fr 1fr; } }
+  .info-card {
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+    border-radius:16px; padding:1.5rem;
+  }
+  .info-card-title { font-family:'Pacifico',cursive; font-size:1.25rem; color:var(--gold); margin-bottom:1.1rem; display:flex; align-items:center; gap:.5rem; }
+  .info-row { display:flex; align-items:flex-start; gap:.7rem; margin-bottom:.9rem; }
+  .info-icon { font-size:1.15rem; flex-shrink:0; margin-top:.1rem; }
+  .info-text { font-size:.88rem; color:rgba(255,255,255,.8); line-height:1.5; font-weight:600; }
+  .info-text strong { color:var(--white); }
+  .info-text a { color:var(--gold); text-decoration:none; }
+  .info-text a:hover { text-decoration:underline; }
+  .map-embed { border-radius:12px; overflow:hidden; margin-top:1rem; border:1px solid rgba(255,255,255,.1); }
+  .map-embed iframe { width:100%; height:200px; border:none; display:block; }
+
+  /* ── FLOAT CTA ─────────────────────────────────── */
+  .float-cta {
+    position:fixed; bottom:1.4rem; right:1.1rem; z-index:200;
+    background:linear-gradient(135deg,var(--gold),var(--orange)); color:var(--dark);
+    font-family:'Nunito',sans-serif; font-weight:800; font-size:.88rem;
+    padding:.75rem 1.2rem; border-radius:50px; text-decoration:none;
+    box-shadow:0 4px 20px rgba(236,175,66,.5);
+    display:none; align-items:center; gap:.4rem; transition:transform .2s;
+  }
+  .float-cta:hover { transform:scale(1.05); }
+
+  /* ── FOOTER ────────────────────────────────────── */
+  footer { text-align:center; padding:2rem 1rem; background:rgba(0,0,0,.35); border-top:1px solid rgba(255,255,255,.07); }
+  .footer-logo { font-family:'Pacifico',cursive; color:var(--gold); font-size:1.1rem; margin-bottom:.4rem; }
+  footer p { font-size:.78rem; color:rgba(255,255,255,.35); font-weight:600; }
+
+  @media (prefers-reduced-motion:reduce) {
+    .hero-logo,.scroll-arrow { animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════ -->
+<section class="hero" id="inicio">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto">
+    <source src="assets/videos/hero-bg.mp4" type="video/mp4">
+  </video>
+  <img src="assets/images/logo.png" alt="Las Guacamayas" class="hero-logo">
+  <h1 class="hero-title">Las Guacamayas</h1>
+  <p class="hero-tagline">🌴 Bebidas artesanales con sabor único 🍹</p>
+  <div class="hero-ctas">
+    <a href="https://wa.me/528184768622?text=Hola%20Guacamayas%2C%20quiero%20pedir%20bebidas%20a%20domicilio" target="_blank" rel="noopener" class="btn-primary">💬 Pedir por WhatsApp</a>
+    <a href="#ubicacion" class="btn-secondary">📍 Visítanos</a>
+  </div>
+  <div class="hero-info">
+    <div class="hero-badge"><span>🕐</span> Lun–Sáb 11:00–23:00</div>
+    <div class="hero-badge"><span>🕐</span> Dom 11:00–18:00</div>
+    <div class="hero-badge"><span>🦜</span> 60 bebidas</div>
+  </div>
+  <div class="scroll-arrow">⬇</div>
+</section>
+
+<!-- ══ STICKY NAV ════════════════════════════════════ -->
+<nav class="sticky-nav" id="menu-nav">
+  <div class="nav-scroll">
+    <a class="nav-tab active" href="#frappe"          onclick="setActive(this)"><span class="nav-icon">🧊</span>Frappé</a>
+    <a class="nav-tab"        href="#bebidas-ron"     onclick="setActive(this)"><span class="nav-icon">🥃</span>Ron</a>
+    <a class="nav-tab"        href="#bebidas-vodka"   onclick="setActive(this)"><span class="nav-icon">🍸</span>Vodka</a>
+    <a class="nav-tab"        href="#bebidas-tequila" onclick="setActive(this)"><span class="nav-icon">🌵</span>Tequila</a>
+    <a class="nav-tab"        href="#bebidas-ginebra" onclick="setActive(this)"><span class="nav-icon">🍋</span>Ginebra</a>
+    <a class="nav-tab"        href="#bebidas-whiskey" onclick="setActive(this)"><span class="nav-icon">🥂</span>Whiskey</a>
+    <a class="nav-tab"        href="#cerveza"         onclick="setActive(this)"><span class="nav-icon">🍺</span>Cerveza</a>
+  </div>
+</nav>
+
+<!-- ══ SEARCH ════════════════════════════════════════ -->
+<div class="search-wrap">
+  <span class="search-icon">🔍</span>
+  <input type="text" class="search-input" placeholder="Busca tu bebida por nombre o ingrediente…" id="searchInput" oninput="filterProducts(this.value)">
+</div>
+<div class="no-results" id="noResults">🦜 No encontramos esa bebida. ¡Pregúntanos!</div>
+
+<!-- ══════════════════════════════════════════════════
+     FRAPPÉ  —  fondo morado oscuro
+══════════════════════════════════════════════════ -->
+<div class="section-wrapper bg-frappe" id="frappe">
+  <div class="section-bg-img"><img src="assets/images/section-frappe.png" alt="" aria-hidden="true"></div>
+  <div class="section">
+    <h2 class="section-title frappe">🧊 Frappé</h2>
+    <p class="section-subtitle">Bebidas frappeadas · 24 opciones</p>
+    <div class="divider frappe"></div>
+    <div class="products-grid" id="grid-frappe">
+
+      <div class="product-card" data-name="Daiquiri Limón" data-ing="Ron Triple Sec Jugo Agridulce Limón">
+        <div class="product-info">
+          <div class="product-name">Daiquiri Limón <span class="badge-popular">popular</span></div>
+          <div class="product-ingredients">Ron · Triple Sec · Jugo Agridulce · Limón</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Daiquiri Fresa" data-ing="Ron Jugo Agridulce Fresa">
+        <div class="product-info">
+          <div class="product-name">Daiquiri Fresa</div>
+          <div class="product-ingredients">Ron · Jugo Agridulce · Fresa</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Piña Colada" data-ing="Ron Crema de Coco Jugo de Piña Leche Evaporada">
+        <div class="product-info">
+          <div class="product-name">Piña Colada <span class="badge-popular">popular</span></div>
+          <div class="product-ingredients">Ron · Crema de Coco · Jugo de Piña · Leche Evaporada</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Margarita Midori" data-ing="Tequila Triple Sec Midori Jugo Agridulce">
+        <div class="product-info">
+          <div class="product-name">Margarita Midori</div>
+          <div class="product-ingredients">Tequila · Triple Sec · Midori · Jugo Agridulce</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Orgasmo" data-ing="Vodka Licor de Durazno Crema de Coco Leche">
+        <div class="product-info">
+          <div class="product-name">Orgasmo</div>
+          <div class="product-ingredients">Vodka · Licor de Durazno · Crema de Coco · Leche</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Margarita Tradicional" data-ing="Tequila Jugo Agridulce Triple Sec">
+        <div class="product-info">
+          <div class="product-name">Margarita Tradicional</div>
+          <div class="product-ingredients">Tequila · Jugo Agridulce · Triple Sec</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Margarita Fresa" data-ing="Tequila Triple Sec Jugo Agridulce Fresa">
+        <div class="product-info">
+          <div class="product-name">Margarita Fresa</div>
+          <div class="product-ingredients">Tequila · Triple Sec · Jugo Agridulce · Fresa</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Rum Runner" data-ing="Licor de Fresa Ron Licor de Plátano Jugo Agridulce Granadina">
+        <div class="product-info">
+          <div class="product-name">Rum Runner</div>
+          <div class="product-ingredients">Licor de Fresa · Ron · Licor de Plátano · Jugo Agridulce · Granadina</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Margarita Azul" data-ing="Tequila Triple Sec Jugo Agridulce Curazao">
+        <div class="product-info">
+          <div class="product-name">Margarita Azul</div>
+          <div class="product-ingredients">Tequila · Triple Sec · Jugo Agridulce · Curazao</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Bahama" data-ing="Amaretto Licor de Plátano Piña Colada">
+        <div class="product-info">
+          <div class="product-name">Bahama</div>
+          <div class="product-ingredients">Amaretto · Licor de Plátano · Piña Colada</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Superman" data-ing="Piña Colada Daiquiri Fresa Curazao">
+        <div class="product-info">
+          <div class="product-name">Superman <span class="badge-especial">especial</span></div>
+          <div class="product-ingredients">Piña Colada · Daiquiri Fresa · Curazao</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Ron Ponch" data-ing="Ron Crema de Coco Jugo de Piña Jugo de Naranja Granadina">
+        <div class="product-info">
+          <div class="product-name">Ron Ponch</div>
+          <div class="product-ingredients">Ron · Crema de Coco · Jugo de Piña · Jugo de Naranja · Granadina</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Daiquiri Mango" data-ing="Ron Jugo Agridulce Mango">
+        <div class="product-info">
+          <div class="product-name">Daiquiri Mango</div>
+          <div class="product-ingredients">Ron · Jugo Agridulce · Mango</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Bambino" data-ing="Vodka Amaretto Leche Crema de Coco">
+        <div class="product-info">
+          <div class="product-name">Bambino</div>
+          <div class="product-ingredients">Vodka · Amaretto · Leche · Crema de Coco</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Margarita Mango" data-ing="Tequila Triple Sec Jugo Agridulce Mango">
+        <div class="product-info">
+          <div class="product-name">Margarita Mango</div>
+          <div class="product-ingredients">Tequila · Triple Sec · Jugo Agridulce · Mango</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Creamsickle" data-ing="Amaretto Triple Sec Jugo de Naranja Leche">
+        <div class="product-info">
+          <div class="product-name">Creamsickle</div>
+          <div class="product-ingredients">Amaretto · Triple Sec · Jugo de Naranja · Leche</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Café Colado" data-ing="Ron Licor de Café Jugo de Piña Crema de Coco Leche">
+        <div class="product-info">
+          <div class="product-name">Café Colado</div>
+          <div class="product-ingredients">Ron · Licor de Café · Jugo de Piña · Crema de Coco · Leche</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Guacamaya" data-ing="Amaretto Licor de Plátano Jugo de Piña Jugo de Naranja Crema de Coco Leche Evaporada">
+        <div class="product-info">
+          <div class="product-name">Guacamaya <span class="badge-firma">firma</span></div>
+          <div class="product-ingredients">Amaretto · Licor de Plátano · Jugo de Piña · Jugo de Naranja · Crema de Coco · Leche Evaporada</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Planter Punch" data-ing="Ron Jugo de Naranja Jugo de Piña Jugo Agridulce Granadina">
+        <div class="product-info">
+          <div class="product-name">Planter Punch</div>
+          <div class="product-ingredients">Ron · Jugo de Naranja · Jugo de Piña · Jugo Agridulce · Granadina</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Sayonara" data-ing="Amaretto Licor de Menta Piña Colada">
+        <div class="product-info">
+          <div class="product-name">Sayonara</div>
+          <div class="product-ingredients">Amaretto · Licor de Menta · Piña Colada</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Blue Hawaiian Frappé" data-ing="Curazao Ron Jugo de Piña Crema de Coco Leche">
+        <div class="product-info">
+          <div class="product-name">Blue Hawaiian <span class="badge-popular">popular</span></div>
+          <div class="product-ingredients">Curazao · Ron · Jugo de Piña · Crema de Coco · Leche</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Medias de Seda" data-ing="Vodka Crema de Coco Licor de Cacao Leche Granadina">
+        <div class="product-info">
+          <div class="product-name">Medias de Seda</div>
+          <div class="product-ingredients">Vodka · Crema de Coco · Licor de Cacao · Leche · Granadina</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Baby Mango" data-ing="Trozos de Mango Madrileña Tequila Chamoy Chile en Polvo">
+        <div class="product-info">
+          <div class="product-name">Baby Mango <span class="badge-especial">especial</span></div>
+          <div class="product-ingredients">Trozos de Mango · Madrileña · Tequila · Chamoy · Chile en Polvo</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Piña Baileys" data-ing="Baileys Jugo de Piña Crema de Coco">
+        <div class="product-info">
+          <div class="product-name">Piña Baileys</div>
+          <div class="product-ingredients">Baileys · Jugo de Piña · Crema de Coco</div>
+        </div>
+        <div class="product-price">$200</div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /frappe wrapper -->
+
+<!-- ══════════════════════════════════════════════════
+     BEBIDAS  —  fondo verde oscuro
+══════════════════════════════════════════════════ -->
+<div class="section-wrapper bg-bebidas" id="bebidas">
+  <div class="section-bg-img"><img src="assets/images/section-bebidas.png" alt="" aria-hidden="true"></div>
+  <div class="section">
+    <h2 class="section-title bebidas">🍹 Bebidas</h2>
+    <p class="section-subtitle">A las rocas · 30 opciones</p>
+    <div class="divider bebidas"></div>
+
+    <!-- RON -->
+    <div class="subcategory" id="bebidas-ron">🥃 Ron</div>
+    <div class="products-grid">
+
+      <div class="product-card" data-name="Butterfly" data-ing="Ron Brandy Limón Jugo de Naranja Granadina">
+        <div class="product-info">
+          <div class="product-name">Butterfly</div>
+          <div class="product-ingredients">Ron · Brandy · Limón · Jugo de Naranja · Granadina</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Acapulco" data-ing="Ron Tequila Jugo de Piña Jugo de Naranja">
+        <div class="product-info">
+          <div class="product-name">Acapulco</div>
+          <div class="product-ingredients">Ron · Tequila · Jugo de Piña · Jugo de Naranja</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Terranova" data-ing="Ron Jugo de Guayaba Jugo de Toronja Jugo de Uva">
+        <div class="product-info">
+          <div class="product-name">Terranova</div>
+          <div class="product-ingredients">Ron · Jugo de Guayaba · Jugo de Toronja · Jugo de Uva</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Malibu" data-ing="Ron Coco Jugo de Piña">
+        <div class="product-info">
+          <div class="product-name">Malibu</div>
+          <div class="product-ingredients">Ron Coco · Jugo de Piña</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Huracán" data-ing="Ron Obs Jugo de Piña Jugo Agridulce Naranja">
+        <div class="product-info">
+          <div class="product-name">Huracán</div>
+          <div class="product-ingredients">Ron Obs · Jugo de Piña · Jugo Agridulce · Naranja</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Blue Hawaiian Bebida" data-ing="Ron Curazao Jugo Agridulce Jugo de Piña">
+        <div class="product-info">
+          <div class="product-name">Blue Hawaiian</div>
+          <div class="product-ingredients">Ron · Curazao · Jugo Agridulce · Jugo de Piña</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Kool-Aid" data-ing="Licor de Melón Amaretto Jugo de Arándano">
+        <div class="product-info">
+          <div class="product-name">Kool-Aid</div>
+          <div class="product-ingredients">Licor de Melón · Amaretto · Jugo de Arándano</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Luces de la Habana" data-ing="Midori Malibu Jugo de Naranja Jugo de Piña">
+        <div class="product-info">
+          <div class="product-name">Luces de la Habana <span class="badge-especial">especial</span></div>
+          <div class="product-ingredients">Midori · Malibu · Jugo de Naranja · Jugo de Piña</div>
+        </div>
+        <div class="product-price">$200</div>
+      </div>
+
+    </div>
+
+    <!-- VODKA -->
+    <div class="subcategory" id="bebidas-vodka">🍸 Vodka</div>
+    <div class="products-grid">
+
+      <div class="product-card" data-name="Desarmador" data-ing="Vodka Jugo de Naranja">
+        <div class="product-info">
+          <div class="product-name">Desarmador</div>
+          <div class="product-ingredients">Vodka · Jugo de Naranja</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Vodka Tonic" data-ing="Vodka Agua Quina Limón">
+        <div class="product-info">
+          <div class="product-name">Vodka Tonic</div>
+          <div class="product-ingredients">Vodka · Agua Quina · Limón</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Vodka Uva" data-ing="Vodka Jugo de Uva">
+        <div class="product-info">
+          <div class="product-name">Vodka Uva</div>
+          <div class="product-ingredients">Vodka · Jugo de Uva</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Sex on the Beach" data-ing="Vodka Midori Licor de Durazno Jugo de Piña Granadina">
+        <div class="product-info">
+          <div class="product-name">Sex on the Beach <span class="badge-popular">popular</span></div>
+          <div class="product-ingredients">Vodka · Midori · Licor de Durazno · Jugo de Piña · Granadina</div>
+        </div>
+        <div class="product-price">$200</div>
+      </div>
+
+      <div class="product-card" data-name="Lemon Snap" data-ing="Vodka Midori Jugo de Limón Jarabe Sprite">
+        <div class="product-info">
+          <div class="product-name">Lemon Snap</div>
+          <div class="product-ingredients">Vodka · Midori · Jugo de Limón · Jarabe · Sprite</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Limonada Eléctrica" data-ing="Vodka Curazao Jugo Agridulce Sprite">
+        <div class="product-info">
+          <div class="product-name">Limonada Eléctrica <span class="badge-especial">especial</span></div>
+          <div class="product-ingredients">Vodka · Curazao · Jugo Agridulce · Sprite</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+    </div>
+
+    <!-- TEQUILA -->
+    <div class="subcategory" id="bebidas-tequila">🌵 Tequila</div>
+    <div class="products-grid">
+
+      <div class="product-card" data-name="Diablito" data-ing="Tequila Jugo de Toronja Limón Sal Chile en Polvo">
+        <div class="product-info">
+          <div class="product-name">Diablito <span class="badge-popular">popular</span></div>
+          <div class="product-ingredients">Tequila · Jugo de Toronja · Limón · Sal · Chile en Polvo</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Amor a la Mex" data-ing="Tequila Limón Jugo de Manzana Sangría">
+        <div class="product-info">
+          <div class="product-name">Amor a la Mex</div>
+          <div class="product-ingredients">Tequila · Limón · Jugo de Manzana · Sangría</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Piña Canaria" data-ing="Tequila Jugo de Piña Chamoy Chile en Polvo">
+        <div class="product-info">
+          <div class="product-name">Piña Canaria</div>
+          <div class="product-ingredients">Tequila · Jugo de Piña · Chamoy · Chile en Polvo</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Vampiro" data-ing="Tequila Toronja Sangrita Salsa Tabasco Chile en Polvo">
+        <div class="product-info">
+          <div class="product-name">Vampiro</div>
+          <div class="product-ingredients">Tequila · Toronja · Sangrita · Salsa Tabasco · Chile en Polvo</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Perro Salado" data-ing="Tequila Jugo de Toronja Agua Mineral Limón Sal">
+        <div class="product-info">
+          <div class="product-name">Perro Salado</div>
+          <div class="product-ingredients">Tequila · Jugo de Toronja · Agua Mineral · Limón y Sal</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Tequila Sunrise" data-ing="Tequila Jugo de Naranja Granadina">
+        <div class="product-info">
+          <div class="product-name">Tequila Sunrise</div>
+          <div class="product-ingredients">Tequila · Jugo de Naranja · Granadina</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Charro Negro" data-ing="Tequila Coca Cola Limón">
+        <div class="product-info">
+          <div class="product-name">Charro Negro</div>
+          <div class="product-ingredients">Tequila · Coca Cola · Limón</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Paloma" data-ing="Tequila Toronja Limón Sal">
+        <div class="product-info">
+          <div class="product-name">Paloma</div>
+          <div class="product-ingredients">Tequila · Toronja · Limón y Sal</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+    </div>
+
+    <!-- GINEBRA -->
+    <div class="subcategory" id="bebidas-ginebra">🍋 Ginebra</div>
+    <div class="products-grid">
+
+      <div class="product-card" data-name="Laguna Azul" data-ing="Ginebra Curazao Sprite Agua Mineral">
+        <div class="product-info">
+          <div class="product-name">Laguna Azul</div>
+          <div class="product-ingredients">Ginebra · Curazao · Sprite · Agua Mineral</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Tom Collins" data-ing="Ginebra 7Up Jugo Agridulce">
+        <div class="product-info">
+          <div class="product-name">Tom Collins</div>
+          <div class="product-ingredients">Ginebra · 7 Up · Jugo Agridulce</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Hawaii de Noche" data-ing="Ginebra Jugo de Naranja Sprite Curazao">
+        <div class="product-info">
+          <div class="product-name">Hawaii de Noche</div>
+          <div class="product-ingredients">Ginebra · Jugo de Naranja · Sprite · Curazao</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Gin Tonic" data-ing="Ginebra Agua Quina">
+        <div class="product-info">
+          <div class="product-name">Gin Tonic</div>
+          <div class="product-ingredients">Ginebra · Agua Quina</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+    </div>
+
+    <!-- WHISKEY -->
+    <div class="subcategory" id="bebidas-whiskey">🥂 Whiskey</div>
+    <div class="products-grid">
+
+      <div class="product-card" data-name="Limonada de Jack" data-ing="Jack Daniels Triple Sec Sprite Jugo Agridulce">
+        <div class="product-info">
+          <div class="product-name">Limonada de Jack <span class="badge-popular">popular</span></div>
+          <div class="product-ingredients">Jack Daniels · Triple Sec · Sprite · Jugo Agridulce</div>
+        </div>
+        <div class="product-price">$200</div>
+      </div>
+
+      <div class="product-card" data-name="Buchana Sencilla" data-ing="Buchanan's Agua Mineral">
+        <div class="product-info">
+          <div class="product-name">Buchana Sencilla</div>
+          <div class="product-ingredients">Buchanan's · Agua Mineral</div>
+        </div>
+        <div class="product-price">$200</div>
+      </div>
+
+      <div class="product-card" data-name="Buchana Boost" data-ing="Buchanan's Boost">
+        <div class="product-info">
+          <div class="product-name">Buchana Boost <span class="badge-especial">especial</span></div>
+          <div class="product-ingredients">Buchanan's · Boost</div>
+        </div>
+        <div class="product-price">$240</div>
+      </div>
+
+      <div class="product-card" data-name="Buchana Especial" data-ing="Buchanan's Squirt Agua Mineral Boost">
+        <div class="product-info">
+          <div class="product-name">Buchana Especial <span class="badge-especial">especial</span></div>
+          <div class="product-ingredients">Buchanan's · Squirt · Agua Mineral · Boost</div>
+        </div>
+        <div class="product-price">$260</div>
+      </div>
+
+    </div>
+
+  </div>
+</div><!-- /bebidas wrapper -->
+
+<!-- ══════════════════════════════════════════════════
+     BEBIDAS CON CERVEZA  —  fondo café/ámbar oscuro
+══════════════════════════════════════════════════ -->
+<div class="section-wrapper bg-cerveza" id="cerveza">
+  <div class="section-bg-img"><img src="assets/images/section-cerveza.png" alt="" aria-hidden="true"></div>
+  <div class="section">
+    <h2 class="section-title cerveza">🍺 Bebidas con Cerveza</h2>
+    <p class="section-subtitle">6 opciones · perfectas para refrescarte</p>
+    <div class="divider cerveza"></div>
+    <div class="products-grid">
+
+      <div class="product-card" data-name="Michelada" data-ing="Cerveza Jugo Maggy Salsa Tabasco Salsa Inglesa">
+        <div class="product-info">
+          <div class="product-name">Michelada <span class="badge-popular">popular</span></div>
+          <div class="product-ingredients">Cerveza · Jugo Maggy · Salsa Tabasco · Salsa Inglesa</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Clamato" data-ing="Cerveza Clamato Jugo Maggy Salsa Inglesa Salsa Tabasco Condimentos Camarones Almeja Apio">
+        <div class="product-info">
+          <div class="product-name">Clamato <span class="badge-especial">especial</span></div>
+          <div class="product-ingredients">Cerveza · Clamato · Jugo Maggy · Salsa Inglesa · Salsa Tabasco · Condimentos · Camarones · Almeja · Apio</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Chamochela" data-ing="Cerveza Chamoy Chile en Polvo Limón">
+        <div class="product-info">
+          <div class="product-name">Chamochela</div>
+          <div class="product-ingredients">Cerveza · Chamoy · Chile en Polvo · Limón</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Tarugada" data-ing="Cerveza Tamarindo Chamoy Chile en Polvo">
+        <div class="product-info">
+          <div class="product-name">Tarugada</div>
+          <div class="product-ingredients">Cerveza · Tamarindo · Chamoy · Chile en Polvo</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+      <div class="product-card" data-name="Sangre del Diablo" data-ing="Cerveza Sangrita Tequila Salsa Tabasco Jugo de Naranja Limón Sal">
+        <div class="product-info">
+          <div class="product-name">Sangre del Diablo <span class="badge-especial">especial</span></div>
+          <div class="product-ingredients">Cerveza · Sangrita · Tequila · Salsa Tabasco · Jugo de Naranja · Limón y Sal</div>
+        </div>
+        <div class="product-price">$200</div>
+      </div>
+
+      <div class="product-card" data-name="Bull" data-ing="Cerveza Ron Agua Mineral Jarabe Limón">
+        <div class="product-info">
+          <div class="product-name">Bull</div>
+          <div class="product-ingredients">Cerveza · Ron · Agua Mineral · Jarabe · Limón</div>
+        </div>
+        <div class="product-price">$180</div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /cerveza wrapper -->
+
+<!-- ══ CONTACTO / UBICACIÓN ══════════════════════════ -->
+<div class="info-section" id="ubicacion">
+  <div class="info-grid">
+    <div class="info-card">
+      <h3 class="info-card-title">📞 Contacto</h3>
+      <div class="info-row">
+        <span class="info-icon">💬</span>
+        <div class="info-text"><strong>WhatsApp</strong><br><a href="https://wa.me/528184768622?text=Hola%20Guacamayas%2C%20quiero%20pedir%20bebidas%20a%20domicilio" target="_blank">Escríbenos</a></div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🛵</span>
+        <div class="info-text"><strong>Didi Food</strong><br>Encuéntranos como <em>"Super Bebidas Tropicales y Clamatos Las Guacamayas"</em><br><a href="https://www.didifood.com" target="_blank">Pide en línea</a></div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">📘</span>
+        <div class="info-text"><strong>Facebook</strong><br><a href="https://www.facebook.com/Lasguacamayasbebidastropicales" target="_blank">Las Guacamayas Bebidas Tropicales</a></div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🕐</span>
+        <div class="info-text"><strong>Horario</strong><br>Lunes a Sábado · 11:00 – 23:00<br>Domingo · 11:00 – 18:00</div>
+      </div>
+    </div>
+    <div class="info-card">
+      <h3 class="info-card-title">📍 Ubicación</h3>
+      <div class="info-row">
+        <span class="info-icon">🗺</span>
+        <div class="info-text"><strong>Arturo B. de la Garza 510</strong><br>Reynosa / Benito Juárez, N.L.<br><a href="https://maps.app.goo.gl/rFUTizeHYRi1MdaLA" target="_blank" rel="noopener">Ver en Google Maps →</a></div>
+      </div>
+      <div class="map-embed">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d17109.900513718003!2d-100.1038918623557!3d25.640996169424916!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8662c3285fdbf57b%3A0x750cb6c1fa942ccf!2sLas%20Guacamayas!5e0!3m2!1sen!2smx!4v1784608344629!5m2!1sen!2smx" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Ubicación Las Guacamayas"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ════════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">🦜 Las Guacamayas</div>
+  <p>Precios en pesos mexicanos · Disfruta con responsabilidad</p>
+  <p style="margin-top:.3rem">© 2025 Las Guacamayas · Todos los derechos reservados</p>
+</footer>
+
+<!-- CTA FLOTANTE -->
+<a href="https://wa.me/528184768622?text=Hola%20Guacamayas%2C%20quiero%20pedir%20bebidas%20a%20domicilio" target="_blank" rel="noopener" class="float-cta" id="floatCta">💬 Pedir ahora</a>
+
+<script>
+  // Float CTA
+  window.addEventListener('scroll', () => {
+    const cta = document.getElementById('floatCta');
+    cta.style.display = window.scrollY > window.innerHeight * 0.6 ? 'flex' : 'none';
+  });
+
+  // Nav active
+  function setActive(el) {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Search / filter
+  function filterProducts(query) {
+    const q = query.toLowerCase().trim();
+    let visible = 0;
+    document.querySelectorAll('.product-card').forEach(card => {
+      const text = (card.dataset.name + ' ' + (card.dataset.ing || '')).toLowerCase();
+      const show = !q || text.includes(q);
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    document.getElementById('noResults').style.display = (!q || visible > 0) ? 'none' : 'block';
+    document.querySelectorAll('.subcategory').forEach(sc => {
+      const grid = sc.nextElementSibling;
+      if(!grid) return;
+      const any = Array.from(grid.querySelectorAll('.product-card')).some(c => c.style.display !== 'none');
+      sc.style.display = any ? '' : 'none';
+    });
+  }
+
+  // Smooth scroll with sticky offset — uses getBoundingClientRect so it
+  // works correctly regardless of positioned ancestors (section-wrapper, etc.)
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if(target) {
+        e.preventDefault();
+        const navHeight = document.getElementById('menu-nav').offsetHeight;
+        const y = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 8;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
